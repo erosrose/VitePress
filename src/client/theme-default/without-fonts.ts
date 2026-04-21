@@ -10,9 +10,11 @@ import './styles/components/vp-sponsor.css'
 
 import type { Theme } from 'vitepress'
 import VPBadge from './components/VPBadge.vue'
+import VPBoard from './components/VPBoard.vue'
 import Layout from './Layout.vue'
 
 export { default as VPBadge } from './components/VPBadge.vue'
+export { default as VPBoard } from './components/VPBoard.vue'
 export { default as VPButton } from './components/VPButton.vue'
 export { default as VPDocAsideSponsors } from './components/VPDocAsideSponsors.vue'
 export { default as VPFeatures } from './components/VPFeatures.vue'
@@ -37,6 +39,7 @@ const theme: Theme = {
   Layout,
   enhanceApp: ({ app }) => {
     app.component('Badge', VPBadge)
+    app.component('board', VPBoard)
   }
 }
 

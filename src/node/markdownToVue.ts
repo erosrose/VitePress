@@ -9,6 +9,7 @@ import {
   type MarkdownOptions,
   type MarkdownRenderer
 } from './markdown/markdown'
+import { extractBoardData, type BoardData } from './markdown/plugins/board'
 import { getPageDataTransformer } from './plugins/dynamicRoutesPlugin'
 import {
   EXTERNAL_URL_RE,
@@ -158,6 +159,13 @@ export async function createMarkdownToVueRenderFn(
       title = ''
     } = env
 
+    // Extract board data when layout is 'board'
+    let boardData: BoardData | undefined
+    if (frontmatter.layout === 'board') {
+      const tokens = md.parse(src, env)
+      boardData = extractBoardData(tokens)
+    }
+
     // validate data.links
     const deadLinks: MarkdownCompileResult['deadLinks'] = []
     const recordDeadLink = (url: string) => {
@@ -221,6 +229,10 @@ export async function createMarkdownToVueRenderFn(
       params,
       relativePath,
       filePath: slash(path.relative(srcDir, fileOrig))
+    }
+
+    if (boardData) {
+      ;(pageData as any).boardData = boardData
     }
 
     if (includeLastUpdatedData && frontmatter.lastUpdated !== false) {
