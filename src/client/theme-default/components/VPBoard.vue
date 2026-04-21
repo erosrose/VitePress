@@ -266,7 +266,7 @@ function countTasks(board: Board): { total: number; completed: number } {
 .VPBoard {
   padding: 24px;
   width: 100%;
-  max-width: 1600px;
+  max-width: 1450px;
   margin: 0 auto;
 }
 
@@ -274,6 +274,7 @@ function countTasks(board: Board): { total: number; completed: number } {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
+  /* justify-content: space-between; */
 }
 
 .board {
@@ -281,26 +282,37 @@ function countTasks(board: Board): { total: number; completed: number } {
   height: 450px;
   display: flex;
   flex-direction: column;
-  background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
   overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.dark .board {
+  background: rgba(30, 30, 30, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 .board-header {
   position: relative;
-  padding: 16px;
-  border-bottom: 1px solid var(--vp-c-divider);
+  padding: 20px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
 }
 
 .board-status {
   position: absolute;
   top: 16px;
   right: 16px;
-  padding: 2px 8px;
-  border-radius: 4px;
+  padding: 4px 12px;
+  border-radius: 20px;
   color: white;
   font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .board-title {
@@ -364,7 +376,7 @@ function countTasks(board: Board): { total: number; completed: number } {
   top: 0;
   bottom: 0;
   width: 2px;
-  background: var(--vp-c-divider);
+  background: linear-gradient(to bottom, rgba(64, 158, 255, 0.3), rgba(64, 158, 255, 0.1));
 }
 
 .timeline-item {
@@ -372,7 +384,7 @@ function countTasks(board: Board): { total: number; completed: number } {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 6px 0;
+  padding: 8px 0;
   font-size: 14px;
   color: var(--vp-c-text-1);
 }
@@ -380,39 +392,57 @@ function countTasks(board: Board): { total: number; completed: number } {
 .timeline-marker {
   position: absolute;
   left: -20px;
-  top: 8px;
-  width: 12px;
-  height: 12px;
+  top: 10px;
+  width: 14px;
+  height: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--vp-c-bg);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-radius: 50%;
   z-index: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dark .timeline-marker {
+  background: rgba(50, 50, 50, 0.8);
 }
 
 .marker-checked {
-  width: 12px;
-  height: 12px;
-  background: var(--vp-c-brand-1);
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(135deg, #409eff, #67c23a);
   border-radius: 50%;
   color: white;
   font-size: 8px;
+  font-weight: bold;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 2px 8px rgba(64, 158, 255, 0.4);
 }
 
 .marker-dot {
   width: 10px;
   height: 10px;
-  border: 2px solid var(--vp-c-text-3);
+  border: 2px solid rgba(64, 158, 255, 0.5);
   border-radius: 50%;
-  background: var(--vp-c-bg);
+  background: transparent;
 }
 
 .timeline-content {
   flex: 1;
-  line-height: 1.4;
+  line-height: 1.5;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  border: 1px solid rgba(128, 128, 128, 0.1);
+}
+
+.dark .timeline-content {
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .timeline-item.completed .task-text {
@@ -422,7 +452,7 @@ function countTasks(board: Board): { total: number; completed: number } {
 
 .task-children {
   width: 100%;
-  padding-left: 16px;
+  padding-left: 20px;
   margin-top: 4px;
   position: relative;
 }
@@ -430,11 +460,11 @@ function countTasks(board: Board): { total: number; completed: number } {
 .task-children::before {
   content: '';
   position: absolute;
-  left: 0;
+  left: 4px;
   top: 0;
   bottom: 0;
   width: 2px;
-  background: var(--vp-c-divider);
+  background: linear-gradient(to bottom, rgba(103, 194, 58, 0.3), rgba(103, 194, 58, 0.1));
 }
 
 .child-task {
@@ -443,11 +473,12 @@ function countTasks(board: Board): { total: number; completed: number } {
 }
 
 .board-footer {
-  padding: 12px 16px;
-  border-top: 1px solid var(--vp-c-divider);
+  padding: 14px 16px;
+  border-top: 1px solid rgba(128, 128, 128, 0.2);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .task-progress {
@@ -465,16 +496,17 @@ function countTasks(board: Board): { total: number; completed: number } {
 .progress-bar {
   flex: 1;
   height: 4px;
-  background: var(--vp-c-divider);
+  background: rgba(128, 128, 128, 0.2);
   border-radius: 2px;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  background: var(--vp-c-brand-1);
+  background: linear-gradient(90deg, #409eff, #67c23a);
   border-radius: 2px;
   transition: width 0.3s ease;
+  box-shadow: 0 0 8px rgba(64, 158, 255, 0.3);
 }
 
 .board-actions {
@@ -484,19 +516,28 @@ function countTasks(board: Board): { total: number; completed: number } {
 
 .action-btn {
   flex: 1;
-  padding: 6px 12px;
+  padding: 8px 12px;
   font-size: 12px;
-  border: 1px solid var(--vp-c-divider);
-  background: transparent;
-  border-radius: 4px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-radius: 8px;
   cursor: pointer;
   color: var(--vp-c-text-1);
   transition: all 0.2s;
+  font-weight: 500;
+}
+
+.dark .action-btn {
+  background: rgba(60, 60, 60, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .action-btn:hover {
-  background: var(--vp-c-bg-soft);
-  border-color: var(--vp-c-text-3);
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(64, 158, 255, 0.5);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
 }
 
 /* Focus Modal */
@@ -506,7 +547,9 @@ function countTasks(board: Board): { total: number; completed: number } {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -517,21 +560,32 @@ function countTasks(board: Board): { total: number; completed: number } {
   width: 90%;
   max-width: 1200px;
   height: 80vh;
-  background: var(--vp-c-bg);
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   display: flex;
   overflow: hidden;
   position: relative;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+}
+
+.dark .focus-modal-content {
+  background: rgba(30, 30, 30, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .modal-close {
   position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 32px;
-  height: 32px;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
   border: none;
-  background: var(--vp-c-bg-soft);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-radius: 50%;
   cursor: pointer;
   font-size: 20px;
@@ -540,99 +594,156 @@ function countTasks(board: Board): { total: number; completed: number } {
   justify-content: center;
   color: var(--vp-c-text-1);
   z-index: 1;
+  transition: all 0.2s;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
 }
 
 .modal-close:hover {
-  background: var(--vp-c-divider);
+  background: rgba(255, 255, 255, 0.9);
+  transform: scale(1.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.dark .modal-close:hover {
+  background: rgba(80, 80, 80, 0.9);
 }
 
 .focus-left {
   width: 30%;
-  padding: 32px;
-  border-right: 1px solid var(--vp-c-divider);
+  padding: 40px;
+  border-right: 1px solid rgba(128, 128, 128, 0.2);
   overflow-y: auto;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .focus-left {
+  background: rgba(40, 40, 40, 0.6);
 }
 
 .focus-title {
-  font-size: 24px;
-  font-weight: 600;
-  margin: 0 0 24px 0;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 32px 0;
   color: var(--vp-c-text-1);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  line-height: 1.3;
 }
 
 .focus-meta {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 20px;
+  margin-bottom: 32px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.dark .focus-meta {
+  background: rgba(60, 60, 60, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .focus-meta-item {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .focus-meta-label {
-  font-size: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
   color: var(--vp-c-text-2);
 }
 
 .focus-meta-value {
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 500;
   color: var(--vp-c-text-1);
 }
 
 .focus-meta-status {
   display: inline-block;
-  padding: 4px 12px;
-  border-radius: 4px;
+  padding: 6px 14px;
+  border-radius: 20px;
   color: white;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 500;
   width: fit-content;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .focus-summary {
   font-size: 14px;
   color: var(--vp-c-text-2);
-  line-height: 1.6;
-  margin: 0 0 24px 0;
+  line-height: 1.7;
+  margin: 0 0 28px 0;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.dark .focus-summary {
+  background: rgba(60, 60, 60, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .focus-progress {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .progress-label {
-  font-size: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
   color: var(--vp-c-text-2);
 }
 
 .progress-value {
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--vp-c-text-1);
 }
 
 .focus-progress-bar {
-  height: 6px;
-  background: var(--vp-c-divider);
-  border-radius: 3px;
+  height: 8px;
+  background: rgba(128, 128, 128, 0.2);
+  border-radius: 4px;
   overflow: hidden;
 }
 
 .focus-progress-fill {
   height: 100%;
-  background: var(--vp-c-brand-1);
-  border-radius: 3px;
+  background: linear-gradient(90deg, #409eff, #67c23a);
+  border-radius: 4px;
   transition: width 0.3s ease;
+  box-shadow: 0 0 12px rgba(64, 158, 255, 0.4);
 }
 
 .focus-right {
   width: 70%;
-  padding: 32px;
+  padding: 40px;
   overflow-y: auto;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.dark .focus-right {
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .focus-tasks {
@@ -645,11 +756,20 @@ function countTasks(board: Board): { total: number; completed: number } {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 12px 16px;
-  background: var(--vp-c-bg-soft);
-  border-radius: 8px;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   font-size: 15px;
   color: var(--vp-c-text-1);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+.dark .focus-task-item {
+  background: rgba(50, 50, 50, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .focus-task-item.completed .focus-task-content {
@@ -659,21 +779,33 @@ function countTasks(board: Board): { total: number; completed: number } {
 
 .focus-task-checkbox {
   flex-shrink: 0;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-top: 2px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dark .focus-task-checkbox {
+  background: rgba(80, 80, 80, 0.8);
 }
 
 .focus-task-checkbox .checkbox-checked {
-  font-size: 16px;
+  font-size: 12px;
+  color: #67c23a;
 }
 
 .focus-task-checkbox .checkbox-unchecked {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(64, 158, 255, 0.5);
+  border-radius: 50%;
 }
 
 .focus-task-content {
@@ -684,16 +816,22 @@ function countTasks(board: Board): { total: number; completed: number } {
 .focus-task-children {
   width: 100%;
   padding-left: 32px;
-  margin-top: 8px;
+  margin-top: 10px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
 .focus-task-children .focus-task-item {
-  background: transparent;
-  border: 1px solid var(--vp-c-divider);
-  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(128, 128, 128, 0.15);
+  padding: 10px 14px;
   font-size: 14px;
+  box-shadow: none;
+}
+
+.dark .focus-task-children .focus-task-item {
+  background: rgba(40, 40, 40, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 </style>
